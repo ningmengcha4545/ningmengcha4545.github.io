@@ -1,0 +1,2340 @@
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心理健康部门 - 动态管理平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #7c9eb2;
+            --primary-light: #b8d0e0;
+            --secondary: #f4a261;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --text: #333;
+            --text-light: #6c757d;
+            --accent: #a8d5ba;
+            --mindful: #e8d7f1;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* 心理主题背景元素 */
+        .mind-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        
+        .mind-element {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(168,213,186,0.3) 0%, rgba(124,158,178,0.1) 70%);
+            animation: float 20s infinite linear;
+        }
+        
+        .mind-element:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        
+        .mind-element:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            left: 80%;
+            animation-delay: -5s;
+        }
+        
+        .mind-element:nth-child(3) {
+            width: 250px;
+            height: 250px;
+            top: 30%;
+            left: 70%;
+            animation-delay: -10s;
+        }
+        
+        .mind-element:nth-child(4) {
+            width: 180px;
+            height: 180px;
+            top: 70%;
+            left: 10%;
+            animation-delay: -15s;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        /* 头部样式 */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            margin-left: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 4px;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        nav ul li a.active {
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 5px;
+            background-color: white;
+            border-radius: 50%;
+        }
+        
+        .admin-btn {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 15px;
+        }
+        
+        .admin-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* 英雄区域 */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            width: 100%;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn:hover {
+            background-color: #e68a4d;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        }
+        
+        /* 通用区域样式 */
+        section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--accent, var(--secondary));
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 1rem auto 0;
+        }
+        
+        /* 成员区域 */
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .member-card {
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+        }
+        
+        .member-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .member-img {
+            height: 300px;
+            background: linear-gradient(45deg, var(--primary-light), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .member-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .member-img::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(transparent, rgba(0,0,0,0.1));
+        }
+        
+        .member-info {
+            padding: 1.8rem;
+        }
+        
+        .member-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-size: 1.4rem;
+        }
+        
+        .member-info p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        
+        .member-role {
+            display: inline-block;
+            padding: 6px 15px;
+            background-color: var(--primary-light);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .member-role.leader {
+            background-color: var(--secondary);
+        }
+        
+        /* 媒体区域 */
+        .media-section {
+            background-color: rgba(255,255,255,0.7);
+        }
+        
+        .media-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid #eee;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .articles-list {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .article-item {
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease;
+            border-left: 4px solid var(--primary);
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .article-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .article-item h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+        
+        .article-meta {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .article-meta i {
+            margin-right: 5px;
+        }
+        
+        .article-image {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .wechat-article {
+            border-left: 4px solid #07c160;
+        }
+        
+        .wechat-article h3::after {
+            content: " (微信推文)";
+            color: #07c160;
+            font-size: 0.9rem;
+        }
+        
+        /* 更新表单区域 */
+        .update-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+        
+        .update-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(93, 138, 168, 0.2);
+            outline: none;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .file-upload-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            background-color: var(--light);
+            border: 1px dashed var(--primary-light);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .file-upload-label:hover {
+            background-color: #e9ecef;
+            border-color: var(--primary);
+        }
+        
+        .file-upload-label i {
+            margin-right: 8px;
+            color: var(--primary);
+        }
+        
+        .file-upload-input {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .btn-secondary {
+            background-color: var(--light);
+            color: var(--text);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e9ecef;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-light);
+            font-size: 1.3rem;
+        }
+        
+        .footer-section p {
+            margin-bottom: 0.8rem;
+            color: #adb5bd;
+        }
+        
+        .footer-section i {
+            margin-right: 10px;
+            color: var(--primary-light);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1.5rem;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+            
+            .hero {
+                height: 60vh;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .update-form {
+                padding: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .members-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tab-btn {
+                padding: 10px 15px;
+                font-size: 1rem;
+            }
+            
+            .update-form {
+                padding: 1.5rem;
+            }
+        }
+        
+        /* 管理面板样式 */
+        .admin-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            z-index: 2000;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .admin-panel.active {
+            right: 0;
+        }
+        
+        .admin-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1999;
+            display: none;
+        }
+        
+        .admin-overlay.active {
+            display: block;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .admin-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .admin-tab {
+            padding: 10px 15px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .admin-tab.active {
+            border-bottom: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .admin-content {
+            display: none;
+        }
+        
+        .admin-content.active {
+            display: block;
+        }
+        
+        .member-list {
+            margin-bottom: 20px;
+        }
+        
+        .member-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .member-actions {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 3px;
+        }
+        
+        .edit-btn {
+            color: var(--primary);
+        }
+        
+        .delete-btn {
+            color: #dc3545;
+        }
+        
+        .add-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .draggable {
+            cursor: move;
+        }
+        
+        .drag-over {
+            border: 2px dashed var(--primary);
+        }
+        
+        .preview-image {
+            max-width: 100%;
+            max-height: 150px;
+            margin-top: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .checkbox-group input {
+            margin-right: 10px;
+        }
+        
+        /* 密码验证模态框 */
+        .password-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .password-modal.active {
+            display: flex;
+        }
+        
+        .password-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        .password-form h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .password-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .password-form input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .password-error {
+            color: #dc3545;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .password-error.active {
+            display: block;
+        }
+        
+        /* 编辑按钮样式 */
+        .edit-article-btn, .edit-resource-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255,255,255,0.8);
+            border: none;
+            border-radius: 4px;
+            padding: 5px 10px;
+            cursor: pointer;
+            color: var(--primary);
+            font-size: 0.8rem;
+            display: none;
+        }
+        
+        .article-item:hover .edit-article-btn,
+        .resource-item:hover .edit-resource-btn {
+            display: block;
+        }
+        
+        /* 内容管理列表样式 */
+        .content-list {
+            margin-bottom: 20px;
+        }
+        
+        .content-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .content-actions {
+            display: flex;
+            gap: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 心理主题背景元素 -->
+    <div class="mind-bg">
+        <div class="mind-element"></div>
+        <div class="mind-element"></div>
+        <div class="mind-element"></div>
+        <div class="mind-element"></div>
+    </div>
+    
+    <!-- 密码验证模态框 -->
+    <div class="password-modal" id="passwordModal">
+        <div class="password-form">
+            <h3>管理员验证</h3>
+            <div class="form-group">
+                <input type="password" id="adminPassword" placeholder="请输入管理员密码">
+            </div>
+            <div class="password-error" id="passwordError">
+                密码错误，请重新输入
+            </div>
+            <div class="form-actions">
+                <button class="btn" id="submitPassword">确认</button>
+                <button class="btn btn-secondary" id="cancelPassword">取消</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 管理面板 -->
+    <div class="admin-overlay" id="adminOverlay"></div>
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h2>网站管理</h2>
+            <button id="closeAdminPanel" class="action-btn"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div class="admin-tabs">
+            <button class="admin-tab active" data-tab="members">成员管理</button>
+            <button class="admin-tab" data-tab="content">内容管理</button>
+            <button class="admin-tab" data-tab="articles">工作动态</button>
+            <button class="admin-tab" data-tab="resources">心理资源</button>
+        </div>
+        
+        <div class="admin-content active" id="membersTab">
+            <h3>部门成员</h3>
+            <div class="member-list" id="memberList">
+                <!-- 成员列表将在这里动态生成 -->
+            </div>
+            <button class="add-btn" id="addMemberBtn">
+                <i class="fas fa-plus"></i> 添加成员
+            </button>
+            
+            <div class="member-form" id="memberForm" style="display: none; margin-top: 20px;">
+                <h4 id="memberFormTitle">添加新成员</h4>
+                <div class="form-group">
+                    <label for="editMemberRole">角色</label>
+                    <select class="form-control" id="editMemberRole">
+                        <option value="部长">部长</option>
+                        <option value="副部长">副部长</option>
+                        <option value="部员">部员</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="editMemberName">姓名</label>
+                    <input type="text" class="form-control" id="editMemberName">
+                </div>
+                <div class="form-group">
+                    <label for="editMemberInfo">简介</label>
+                    <textarea class="form-control" id="editMemberInfo" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>上传照片</label>
+                    <div class="file-upload">
+                        <label class="file-upload-label" for="memberPhoto">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>点击选择照片</span>
+                        </label>
+                        <input type="file" class="file-upload-input" id="memberPhoto" accept="image/*">
+                    </div>
+                    <img id="memberPhotoPreview" class="preview-image" src="" alt="预览">
+                </div>
+                <div class="form-actions">
+                    <button class="btn" id="saveMemberBtn">保存</button>
+                    <button class="btn btn-secondary" id="cancelMemberBtn">取消</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="admin-content" id="contentTab">
+            <h3>网站内容</h3>
+            <div class="form-group">
+                <label for="editHeroTitle">首页标题</label>
+                <input type="text" class="form-control" id="editHeroTitle">
+            </div>
+            <div class="form-group">
+                <label for="editHeroDescription">首页描述</label>
+                <textarea class="form-control" id="editHeroDescription" rows="3"></textarea>
+            </div>
+            <button class="btn" id="saveContentBtn">保存更改</button>
+        </div>
+        
+        <div class="admin-content" id="articlesTab">
+            <h3>工作动态管理</h3>
+            <div class="content-list" id="articlesAdminList">
+                <!-- 文章管理列表将在这里动态生成 -->
+            </div>
+            <button class="add-btn" id="addArticleBtn">
+                <i class="fas fa-plus"></i> 添加工作动态
+            </button>
+            
+            <div class="article-form" id="articleForm" style="display: none; margin-top: 20px;">
+                <h4 id="articleFormTitle">添加工作动态</h4>
+                <div class="form-group">
+                    <label for="editArticleTitle">标题</label>
+                    <input type="text" class="form-control" id="editArticleTitle">
+                </div>
+                <div class="form-group">
+                    <label for="editArticleContent">内容</label>
+                    <textarea class="form-control" id="editArticleContent" rows="5"></textarea>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="editIsWechatArticle">
+                    <label for="editIsWechatArticle">这是微信推文</label>
+                </div>
+                
+                <div id="editWechatLinkGroup" style="display: none; margin-top: 10px;">
+                    <input type="text" class="form-control" id="editWechatLink" placeholder="微信推文链接">
+                </div>
+                
+                <div class="form-group">
+                    <label>上传图片</label>
+                    <div class="file-upload">
+                        <label class="file-upload-label" for="editArticleImage">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>点击选择文章图片</span>
+                        </label>
+                        <input type="file" class="file-upload-input" id="editArticleImage" accept="image/*">
+                    </div>
+                    <img id="editArticleImagePreview" class="preview-image" src="" alt="预览">
+                </div>
+                <div class="form-actions">
+                    <button class="btn" id="saveArticleBtn">保存</button>
+                    <button class="btn btn-secondary" id="cancelArticleBtn">取消</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="admin-content" id="resourcesTab">
+            <h3>心理资源管理</h3>
+            <div class="content-list" id="resourcesAdminList">
+                <!-- 资源管理列表将在这里动态生成 -->
+            </div>
+            <button class="add-btn" id="addResourceBtn">
+                <i class="fas fa-plus"></i> 添加心理资源
+            </button>
+            
+            <div class="resource-form" id="resourceForm" style="display: none; margin-top: 20px;">
+                <h4 id="resourceFormTitle">添加心理资源</h4>
+                <div class="form-group">
+                    <label for="editResourceTitle">标题</label>
+                    <input type="text" class="form-control" id="editResourceTitle">
+                </div>
+                <div class="form-group">
+                    <label for="editResourceContent">内容</label>
+                    <textarea class="form-control" id="editResourceContent" rows="5"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>上传图片</label>
+                    <div class="file-upload">
+                        <label class="file-upload-label" for="editResourceImage">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>点击选择资源图片</span>
+                        </label>
+                        <input type="file" class="file-upload-input" id="editResourceImage" accept="image/*">
+                    </div>
+                    <img id="editResourceImagePreview" class="preview-image" src="" alt="预览">
+                </div>
+                <div class="form-actions">
+                    <button class="btn" id="saveResourceBtn">保存</button>
+                    <button class="btn btn-secondary" id="cancelResourceBtn">取消</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🌸</span>
+                    <h1>心理健康部门</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home" class="active">首页</a></li>
+                        <li><a href="#members">部门成员</a></li>
+                        <li><a href="#media">媒体中心</a></li>
+                        <li><a href="#update">信息更新</a></li>
+                        <li><a href="#contact">联系我们</a></li>
+                    </ul>
+                </nav>
+                <button class="admin-btn" id="openAdminPanel">
+                    <i class="fas fa-cog"></i> 管理网站
+                </button>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2 id="heroTitle">关注心理健康，共创美好校园</h2>
+                <p id="heroDescription">我们致力于为全校师生提供专业的心理健康服务，营造积极向上的校园氛围，促进身心健康全面发展。</p>
+                <a href="#members" class="btn">了解我们</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="members">
+        <div class="container">
+            <div class="section-title">
+                <h2>部门成员</h2>
+                <p>认识我们专业的心理健康服务团队</p>
+            </div>
+            <div class="members-grid" id="membersContainer">
+                <!-- 成员卡片将在这里动态生成 -->
+            </div>
+        </div>
+    </section>
+
+    <section class="media-section" id="media">
+        <div class="container">
+            <div class="section-title">
+                <h2>媒体中心</h2>
+                <p>了解我们的工作动态和心理健康资源</p>
+            </div>
+            
+            <div class="media-tabs">
+                <button class="tab-btn active" data-tab="articles">工作动态</button>
+                <button class="tab-btn" data-tab="resources">心理资源</button>
+            </div>
+            
+            <div class="tab-content active" id="articles-tab">
+                <div class="articles-list" id="articlesContainer">
+                    <!-- 文章项目将在这里动态生成 -->
+                </div>
+            </div>
+            
+            <div class="tab-content" id="resources-tab">
+                <div class="articles-list" id="resourcesContainer">
+                    <!-- 资源项目将在这里动态生成 -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="update-section" id="update">
+        <div class="container">
+            <div class="section-title">
+                <h2>信息更新</h2>
+                <p>换届时更新部门成员信息</p>
+            </div>
+            
+            <div class="update-form">
+                <p style="text-align: center; margin-bottom: 20px;">要更新网站内容，请点击右上角的"管理网站"按钮</p>
+                <div style="text-align: center;">
+                    <button class="btn" id="openAdminFromUpdate">打开管理面板</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 地址：文学院心理健康部</p>
+                    <p><i class="fas fa-envelope"></i> 邮箱：3011533938@qq.com</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-qq"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>服务时间</h3>
+                    <p><i class="far fa-clock"></i> 周一至周五：9:00-17:00</p>
+                    <p><i class="far fa-clock"></i> 周末：预约服务</p>
+                    <p><i class="fas fa-globe"></i> 线上咨询：全天候服务</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>关注我们</h3>
+                    <p>扫描二维码关注我们的微信公众号，获取最新心理健康资讯和活动信息</p>
+                    <p>微信公众号：文传天下</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 心理健康部门 版权所有 | 设计制作：心理健康部门技术组</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 数据模型
+        let websiteData = {
+            hero: {
+                title: "关注心理健康，共创美好校园",
+                description: "我们致力于为全校师生提供专业的心理健康服务，营造积极向上的校园氛围，促进身心健康全面发展。"
+            },
+            members: [
+                {
+                    id: 1,
+                    role: "部长",
+                    name: "张明",
+                    info: "心理学专业硕士，国家二级心理咨询师，8年心理健康工作经验。负责部门整体工作规划与协调，心理健康课程设计。",
+                    photo: null
+                },
+                {
+                    id: 2,
+                    role: "副部长",
+                    name: "李华",
+                    info: "应用心理学专业，擅长团体辅导和危机干预。协助部长处理日常事务，负责心理健康活动策划。",
+                    photo: null
+                },
+                {
+                    id: 3,
+                    role: "部员",
+                    name: "王强",
+                    info: "教育学专业，负责活动策划和宣传。组织心理健康宣传活动，管理部门社交媒体。",
+                    photo: null
+                },
+                {
+                    id: 4,
+                    role: "部员",
+                    name: "赵雪",
+                    info: "社会工作专业，擅长个案辅导和心理测评。负责心理热线接听，组织团体辅导活动。",
+                    photo: null
+                }
+            ],
+            articles: [
+                {
+                    id: 1,
+                    title: "心理健康周活动圆满结束",
+                    content: "本次心理健康周活动吸引了超过500名师生参与，通过讲座、工作坊和团体活动等形式，提升了大家对心理健康的关注度。活动期间共举办了12场专题讲座，8场团体辅导活动，收到了参与者的积极反馈。",
+                    date: "2023年10月15日",
+                    image: null,
+                    isWechatArticle: false,
+                    wechatLink: null
+                },
+                {
+                    id: 2,
+                    title: "新学期心理咨询服务安排",
+                    content: "新学期心理咨询服务已全面开放，提供个体咨询、团体辅导和心理测评等服务，欢迎同学们预约使用。本学期新增了线上咨询渠道，方便同学们随时获取心理支持。",
+                    date: "2023年9月1日",
+                    image: null,
+                    isWechatArticle: false,
+                    wechatLink: null
+                }
+            ],
+            resources: [
+                {
+                    id: 1,
+                    title: "压力应对指南",
+                    content: "提供实用的压力管理技巧和放松方法，帮助你在紧张的学习和生活中保持平衡。包括时间管理策略、放松训练技巧、积极思维方式等内容。",
+                    image: null
+                },
+                {
+                    id: 2,
+                    title: "情绪调节手册",
+                    content: "学习识别和理解自己的情绪，掌握有效的情绪调节策略。包括情绪日记记录法、认知重构技术、情绪表达技巧等实用方法。",
+                    image: null
+                }
+            ]
+        };
+
+        // 密码验证
+        const ADMIN_PASSWORD = "133000";
+        let passwordAttempts = 0;
+        const MAX_PASSWORD_ATTEMPTS = 3;
+
+        // 初始化 - 从本地存储加载数据或使用默认数据
+        function initializeData() {
+            const savedData = localStorage.getItem('mentalHealthWebsiteData');
+            if (savedData) {
+                websiteData = JSON.parse(savedData);
+            } else {
+                saveData();
+            }
+            renderAllContent();
+        }
+
+        // 保存数据到本地存储
+        function saveData() {
+            localStorage.setItem('mentalHealthWebsiteData', JSON.stringify(websiteData));
+        }
+
+        // 渲染所有内容
+        function renderAllContent() {
+            renderHero();
+            renderMembers();
+            renderArticles();
+            renderResources();
+            renderAdminMemberList();
+            renderAdminArticlesList();
+            renderAdminResourcesList();
+        }
+
+        // 渲染英雄区域
+        function renderHero() {
+            document.getElementById('heroTitle').textContent = websiteData.hero.title;
+            document.getElementById('heroDescription').textContent = websiteData.hero.description;
+        }
+
+        // 渲染成员
+        function renderMembers() {
+            const container = document.getElementById('membersContainer');
+            container.innerHTML = '';
+            
+            websiteData.members.forEach(member => {
+                const memberCard = document.createElement('div');
+                memberCard.className = 'member-card';
+                memberCard.setAttribute('data-id', member.id);
+                
+                const roleClass = (member.role === '部长' || member.role === '副部长') ? 'member-role leader' : 'member-role';
+                
+                let photoContent = `<span>${getRoleIcon(member.role)}</span>`;
+                if (member.photo) {
+                    photoContent = `<img src="${member.photo}" alt="${member.name}">`;
+                }
+                
+                memberCard.innerHTML = `
+                    <div class="member-img">
+                        ${photoContent}
+                    </div>
+                    <div class="member-info">
+                        <span class="${roleClass}">${member.role}</span>
+                        <h3>${member.name}</h3>
+                        <p>${member.info}</p>
+                    </div>
+                `;
+                
+                container.appendChild(memberCard);
+            });
+        }
+
+        // 根据角色获取图标
+        function getRoleIcon(role) {
+            switch(role) {
+                case '部长': return '👨‍💼';
+                case '副部长': return '👩‍💼';
+                default: return '👨‍🎓';
+            }
+        }
+
+        // 渲染文章
+        function renderArticles() {
+            const container = document.getElementById('articlesContainer');
+            container.innerHTML = '';
+            
+            websiteData.articles.forEach(article => {
+                const articleItem = document.createElement('div');
+                articleItem.className = 'article-item';
+                if (article.isWechatArticle) {
+                    articleItem.classList.add('wechat-article');
+                }
+                articleItem.setAttribute('data-id', article.id);
+                
+                // 添加点击跳转功能
+                if (article.isWechatArticle && article.wechatLink) {
+                    articleItem.addEventListener('click', function() {
+                        window.open(article.wechatLink, '_blank');
+                    });
+                }
+                
+                let imageContent = '';
+                if (article.image) {
+                    imageContent = `<img src="${article.image}" alt="${article.title}" class="article-image">`;
+                }
+                
+                articleItem.innerHTML = `
+                    ${imageContent}
+                    <h3>${article.title}</h3>
+                    <div class="article-meta">
+                        <i class="far fa-calendar"></i> 发布于 ${article.date}
+                    </div>
+                    <p>${article.content}</p>
+                    <button class="edit-article-btn" data-id="${article.id}">
+                        <i class="fas fa-edit"></i> 编辑
+                    </button>
+                `;
+                
+                container.appendChild(articleItem);
+            });
+            
+            // 绑定编辑按钮事件
+            document.querySelectorAll('.edit-article-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const articleId = parseInt(this.getAttribute('data-id'));
+                    editArticle(articleId);
+                });
+            });
+        }
+
+        // 渲染资源
+        function renderResources() {
+            const container = document.getElementById('resourcesContainer');
+            container.innerHTML = '';
+            
+            websiteData.resources.forEach(resource => {
+                const resourceItem = document.createElement('div');
+                resourceItem.className = 'article-item resource-item';
+                resourceItem.setAttribute('data-id', resource.id);
+                
+                let imageContent = '';
+                if (resource.image) {
+                    imageContent = `<img src="${resource.image}" alt="${resource.title}" class="article-image">`;
+                }
+                
+                resourceItem.innerHTML = `
+                    ${imageContent}
+                    <h3>${resource.title}</h3>
+                    <p>${resource.content}</p>
+                    <button class="edit-resource-btn" data-id="${resource.id}">
+                        <i class="fas fa-edit"></i> 编辑
+                    </button>
+                `;
+                
+                container.appendChild(resourceItem);
+            });
+            
+            // 绑定编辑按钮事件
+            document.querySelectorAll('.edit-resource-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const resourceId = parseInt(this.getAttribute('data-id'));
+                    editResource(resourceId);
+                });
+            });
+        }
+
+        // 渲染管理员成员列表
+        function renderAdminMemberList() {
+            const container = document.getElementById('memberList');
+            container.innerHTML = '';
+            
+            websiteData.members.forEach(member => {
+                const listItem = document.createElement('div');
+                listItem.className = 'member-list-item draggable';
+                listItem.setAttribute('data-id', member.id);
+                listItem.draggable = true;
+                
+                listItem.innerHTML = `
+                    <div>
+                        <strong>${member.name}</strong> - ${member.role}
+                    </div>
+                    <div class="member-actions">
+                        <button class="action-btn edit-btn edit-member-btn" data-id="${member.id}">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn delete-btn delete-member-btn" data-id="${member.id}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(listItem);
+            });
+            
+            // 重新绑定事件
+            bindMemberEvents();
+        }
+
+        // 渲染管理员文章列表
+        function renderAdminArticlesList() {
+            const container = document.getElementById('articlesAdminList');
+            container.innerHTML = '';
+            
+            websiteData.articles.forEach(article => {
+                const listItem = document.createElement('div');
+                listItem.className = 'content-list-item';
+                listItem.setAttribute('data-id', article.id);
+                
+                listItem.innerHTML = `
+                    <div>
+                        <strong>${article.title}</strong> - ${article.date}
+                    </div>
+                    <div class="content-actions">
+                        <button class="action-btn edit-btn edit-admin-article-btn" data-id="${article.id}">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn delete-btn delete-article-btn" data-id="${article.id}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(listItem);
+            });
+            
+            // 绑定事件
+            document.querySelectorAll('.edit-admin-article-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const articleId = parseInt(this.getAttribute('data-id'));
+                    editArticle(articleId);
+                });
+            });
+            
+            document.querySelectorAll('.delete-article-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const articleId = parseInt(this.getAttribute('data-id'));
+                    deleteArticle(articleId);
+                });
+            });
+        }
+
+        // 渲染管理员资源列表
+        function renderAdminResourcesList() {
+            const container = document.getElementById('resourcesAdminList');
+            container.innerHTML = '';
+            
+            websiteData.resources.forEach(resource => {
+                const listItem = document.createElement('div');
+                listItem.className = 'content-list-item';
+                listItem.setAttribute('data-id', resource.id);
+                
+                listItem.innerHTML = `
+                    <div>
+                        <strong>${resource.title}</strong>
+                    </div>
+                    <div class="content-actions">
+                        <button class="action-btn edit-btn edit-admin-resource-btn" data-id="${resource.id}">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn delete-btn delete-resource-btn" data-id="${resource.id}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(listItem);
+            });
+            
+            // 绑定事件
+            document.querySelectorAll('.edit-admin-resource-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const resourceId = parseInt(this.getAttribute('data-id'));
+                    editResource(resourceId);
+                });
+            });
+            
+            document.querySelectorAll('.delete-resource-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const resourceId = parseInt(this.getAttribute('data-id'));
+                    deleteResource(resourceId);
+                });
+            });
+        }
+
+        // 绑定成员事件
+        function bindMemberEvents() {
+            // 编辑成员按钮
+            document.querySelectorAll('.edit-member-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const memberId = parseInt(this.getAttribute('data-id'));
+                    editMember(memberId);
+                });
+            });
+            
+            // 删除成员按钮
+            document.querySelectorAll('.delete-member-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const memberId = parseInt(this.getAttribute('data-id'));
+                    deleteMember(memberId);
+                });
+            });
+            
+            // 拖放功能
+            setupDragAndDrop();
+        }
+
+        // 设置拖放功能
+        function setupDragAndDrop() {
+            const memberList = document.getElementById('memberList');
+            let draggedItem = null;
+            
+            // 拖动开始
+            document.querySelectorAll('.draggable').forEach(item => {
+                item.addEventListener('dragstart', function() {
+                    draggedItem = this;
+                    setTimeout(() => this.style.opacity = '0.5', 0);
+                });
+                
+                item.addEventListener('dragend', function() {
+                    setTimeout(() => this.style.opacity = '1', 0);
+                    draggedItem = null;
+                });
+            });
+            
+            // 拖动经过
+            memberList.addEventListener('dragover', function(e) {
+                e.preventDefault();
+            });
+            
+            // 放置
+            memberList.addEventListener('drop', function(e) {
+                e.preventDefault();
+                if (draggedItem && draggedItem.parentNode === this) {
+                    const afterElement = getDragAfterElement(this, e.clientY);
+                    if (afterElement) {
+                        this.insertBefore(draggedItem, afterElement);
+                    } else {
+                        this.appendChild(draggedItem);
+                    }
+                    
+                    // 更新数据顺序
+                    updateMemberOrder();
+                }
+            });
+        }
+
+        // 获取拖放后的元素
+        function getDragAfterElement(container, y) {
+            const draggableElements = [...container.querySelectorAll('.draggable:not(.dragging)')];
+            
+            return draggableElements.reduce((closest, child) => {
+                const box = child.getBoundingClientRect();
+                const offset = y - box.top - box.height / 2;
+                
+                if (offset < 0 && offset > closest.offset) {
+                    return { offset: offset, element: child };
+                } else {
+                    return closest;
+                }
+            }, { offset: Number.NEGATIVE_INFINITY }).element;
+        }
+
+        // 更新成员顺序
+        function updateMemberOrder() {
+            const memberList = document.getElementById('memberList');
+            const newOrder = [];
+            
+            Array.from(memberList.children).forEach(item => {
+                const memberId = parseInt(item.getAttribute('data-id'));
+                const member = websiteData.members.find(m => m.id === memberId);
+                if (member) newOrder.push(member);
+            });
+            
+            websiteData.members = newOrder;
+            saveData();
+            renderMembers();
+        }
+
+        // 编辑成员
+        function editMember(memberId) {
+            const member = websiteData.members.find(m => m.id === memberId);
+            if (!member) return;
+            
+            document.getElementById('editMemberRole').value = member.role;
+            document.getElementById('editMemberName').value = member.name;
+            document.getElementById('editMemberInfo').value = member.info;
+            
+            const preview = document.getElementById('memberPhotoPreview');
+            if (member.photo) {
+                preview.src = member.photo;
+                preview.style.display = 'block';
+            } else {
+                preview.style.display = 'none';
+            }
+            
+            document.getElementById('memberFormTitle').textContent = '编辑成员';
+            document.getElementById('memberForm').style.display = 'block';
+            
+            // 设置保存按钮的行为
+            const saveBtn = document.getElementById('saveMemberBtn');
+            saveBtn.onclick = function() {
+                saveMemberChanges(memberId);
+            };
+            
+            // 滚动到表单
+            document.getElementById('memberForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 保存成员更改
+        function saveMemberChanges(memberId) {
+            const role = document.getElementById('editMemberRole').value;
+            const name = document.getElementById('editMemberName').value;
+            const info = document.getElementById('editMemberInfo').value;
+            const photoFile = document.getElementById('memberPhoto').files[0];
+            
+            if (!name || !info) {
+                alert('请填写所有字段');
+                return;
+            }
+            
+            // 处理照片上传
+            const processPhoto = (callback) => {
+                if (photoFile) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        callback(e.target.result);
+                    };
+                    reader.readAsDataURL(photoFile);
+                } else {
+                    callback(null);
+                }
+            };
+            
+            processPhoto((photoData) => {
+                if (memberId === -1) {
+                    // 添加新成员
+                    const newId = websiteData.members.length > 0 ? 
+                        Math.max(...websiteData.members.map(m => m.id)) + 1 : 1;
+                    
+                    websiteData.members.push({
+                        id: newId,
+                        role,
+                        name,
+                        info,
+                        photo: photoData
+                    });
+                } else {
+                    // 更新现有成员
+                    const member = websiteData.members.find(m => m.id === memberId);
+                    if (member) {
+                        member.role = role;
+                        member.name = name;
+                        member.info = info;
+                        if (photoData) {
+                            member.photo = photoData;
+                        }
+                    }
+                }
+                
+                saveData();
+                renderMembers();
+                renderAdminMemberList();
+                
+                // 隐藏表单
+                document.getElementById('memberForm').style.display = 'none';
+                document.getElementById('editMemberName').value = '';
+                document.getElementById('editMemberInfo').value = '';
+                document.getElementById('memberPhoto').value = '';
+                document.getElementById('memberPhotoPreview').style.display = 'none';
+            });
+        }
+
+        // 删除成员
+        function deleteMember(memberId) {
+            if (confirm('确定要删除此成员吗？')) {
+                websiteData.members = websiteData.members.filter(m => m.id !== memberId);
+                saveData();
+                renderMembers();
+                renderAdminMemberList();
+            }
+        }
+
+        // 编辑文章
+        function editArticle(articleId) {
+            const article = websiteData.articles.find(a => a.id === articleId);
+            if (!article) return;
+            
+            document.getElementById('editArticleTitle').value = article.title;
+            document.getElementById('editArticleContent').value = article.content;
+            document.getElementById('editIsWechatArticle').checked = article.isWechatArticle;
+            
+            if (article.isWechatArticle) {
+                document.getElementById('editWechatLinkGroup').style.display = 'block';
+                document.getElementById('editWechatLink').value = article.wechatLink || '';
+            } else {
+                document.getElementById('editWechatLinkGroup').style.display = 'none';
+            }
+            
+            const preview = document.getElementById('editArticleImagePreview');
+            if (article.image) {
+                preview.src = article.image;
+                preview.style.display = 'block';
+            } else {
+                preview.style.display = 'none';
+            }
+            
+            document.getElementById('articleFormTitle').textContent = '编辑工作动态';
+            document.getElementById('articleForm').style.display = 'block';
+            
+            // 设置保存按钮的行为
+            const saveBtn = document.getElementById('saveArticleBtn');
+            saveBtn.onclick = function() {
+                saveArticleChanges(articleId);
+            };
+            
+            // 滚动到表单
+            document.getElementById('articleForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 保存文章更改
+        function saveArticleChanges(articleId) {
+            const title = document.getElementById('editArticleTitle').value;
+            const content = document.getElementById('editArticleContent').value;
+            const isWechatArticle = document.getElementById('editIsWechatArticle').checked;
+            const wechatLink = document.getElementById('editWechatLink').value;
+            const articleImageFile = document.getElementById('editArticleImage').files[0];
+            
+            if (!title || !content) {
+                alert('请填写文章标题和内容');
+                return;
+            }
+            
+            if (isWechatArticle && !wechatLink) {
+                alert('请填写微信推文链接');
+                return;
+            }
+            
+            // 处理图片上传
+            const processImage = (callback) => {
+                if (articleImageFile) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        callback(e.target.result);
+                    };
+                    reader.readAsDataURL(articleImageFile);
+                } else {
+                    callback(null);
+                }
+            };
+            
+            processImage((imageData) => {
+                if (articleId === -1) {
+                    // 添加新文章
+                    const newId = websiteData.articles.length > 0 ? 
+                        Math.max(...websiteData.articles.map(a => a.id)) + 1 : 1;
+                    
+                    websiteData.articles.push({
+                        id: newId,
+                        title,
+                        content,
+                        date: new Date().toLocaleDateString('zh-CN'),
+                        image: imageData,
+                        isWechatArticle,
+                        wechatLink: isWechatArticle ? wechatLink : null
+                    });
+                } else {
+                    // 更新现有文章
+                    const article = websiteData.articles.find(a => a.id === articleId);
+                    if (article) {
+                        article.title = title;
+                        article.content = content;
+                        article.isWechatArticle = isWechatArticle;
+                        article.wechatLink = isWechatArticle ? wechatLink : null;
+                        if (imageData) {
+                            article.image = imageData;
+                        }
+                    }
+                }
+                
+                saveData();
+                renderArticles();
+                renderAdminArticlesList();
+                
+                // 隐藏表单
+                document.getElementById('articleForm').style.display = 'none';
+                document.getElementById('editArticleTitle').value = '';
+                document.getElementById('editArticleContent').value = '';
+                document.getElementById('editIsWechatArticle').checked = false;
+                document.getElementById('editWechatLink').value = '';
+                document.getElementById('editWechatLinkGroup').style.display = 'none';
+                document.getElementById('editArticleImage').value = '';
+                document.getElementById('editArticleImagePreview').style.display = 'none';
+            });
+        }
+
+        // 删除文章
+        function deleteArticle(articleId) {
+            if (confirm('确定要删除此工作动态吗？')) {
+                websiteData.articles = websiteData.articles.filter(a => a.id !== articleId);
+                saveData();
+                renderArticles();
+                renderAdminArticlesList();
+            }
+        }
+
+        // 编辑资源
+        function editResource(resourceId) {
+            const resource = websiteData.resources.find(r => r.id === resourceId);
+            if (!resource) return;
+            
+            document.getElementById('editResourceTitle').value = resource.title;
+            document.getElementById('editResourceContent').value = resource.content;
+            
+            const preview = document.getElementById('editResourceImagePreview');
+            if (resource.image) {
+                preview.src = resource.image;
+                preview.style.display = 'block';
+            } else {
+                preview.style.display = 'none';
+            }
+            
+            document.getElementById('resourceFormTitle').textContent = '编辑心理资源';
+            document.getElementById('resourceForm').style.display = 'block';
+            
+            // 设置保存按钮的行为
+            const saveBtn = document.getElementById('saveResourceBtn');
+            saveBtn.onclick = function() {
+                saveResourceChanges(resourceId);
+            };
+            
+            // 滚动到表单
+            document.getElementById('resourceForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 保存资源更改
+        function saveResourceChanges(resourceId) {
+            const title = document.getElementById('editResourceTitle').value;
+            const content = document.getElementById('editResourceContent').value;
+            const resourceImageFile = document.getElementById('editResourceImage').files[0];
+            
+            if (!title || !content) {
+                alert('请填写资源标题和内容');
+                return;
+            }
+            
+            // 处理图片上传
+            const processImage = (callback) => {
+                if (resourceImageFile) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        callback(e.target.result);
+                    };
+                    reader.readAsDataURL(resourceImageFile);
+                } else {
+                    callback(null);
+                }
+            };
+            
+            processImage((imageData) => {
+                if (resourceId === -1) {
+                    // 添加新资源
+                    const newId = websiteData.resources.length > 0 ? 
+                        Math.max(...websiteData.resources.map(r => r.id)) + 1 : 1;
+                    
+                    websiteData.resources.push({
+                        id: newId,
+                        title,
+                        content,
+                        image: imageData
+                    });
+                } else {
+                    // 更新现有资源
+                    const resource = websiteData.resources.find(r => r.id === resourceId);
+                    if (resource) {
+                        resource.title = title;
+                        resource.content = content;
+                        if (imageData) {
+                            resource.image = imageData;
+                        }
+                    }
+                }
+                
+                saveData();
+                renderResources();
+                renderAdminResourcesList();
+                
+                // 隐藏表单
+                document.getElementById('resourceForm').style.display = 'none';
+                document.getElementById('editResourceTitle').value = '';
+                document.getElementById('editResourceContent').value = '';
+                document.getElementById('editResourceImage').value = '';
+                document.getElementById('editResourceImagePreview').style.display = 'none';
+            });
+        }
+
+        // 删除资源
+        function deleteResource(resourceId) {
+            if (confirm('确定要删除此心理资源吗？')) {
+                websiteData.resources = websiteData.resources.filter(r => r.id !== resourceId);
+                saveData();
+                renderResources();
+                renderAdminResourcesList();
+            }
+        }
+
+        // 密码验证功能
+        function verifyPassword() {
+            const passwordInput = document.getElementById('adminPassword');
+            const passwordError = document.getElementById('passwordError');
+            const enteredPassword = passwordInput.value.trim();
+            
+            if (enteredPassword === ADMIN_PASSWORD) {
+                // 密码正确，打开管理面板
+                passwordError.classList.remove('active');
+                passwordInput.value = '';
+                passwordAttempts = 0;
+                
+                // 关闭密码模态框
+                document.getElementById('passwordModal').classList.remove('active');
+                
+                // 打开管理面板
+                document.getElementById('adminPanel').classList.add('active');
+                document.getElementById('adminOverlay').classList.add('active');
+            } else {
+                // 密码错误
+                passwordAttempts++;
+                passwordError.classList.add('active');
+                passwordInput.value = '';
+                
+                if (passwordAttempts >= MAX_PASSWORD_ATTEMPTS) {
+                    alert('密码错误次数过多，请稍后再试');
+                    document.getElementById('passwordModal').classList.remove('active');
+                    passwordAttempts = 0;
+                }
+            }
+        }
+
+        // 初始化事件监听器
+        function initializeEventListeners() {
+            // 管理面板开关 - 现在需要密码验证
+            document.getElementById('openAdminPanel').addEventListener('click', function() {
+                document.getElementById('passwordModal').classList.add('active');
+            });
+            
+            document.getElementById('openAdminFromUpdate').addEventListener('click', function() {
+                document.getElementById('passwordModal').classList.add('active');
+            });
+            
+            document.getElementById('closeAdminPanel').addEventListener('click', function() {
+                document.getElementById('adminPanel').classList.remove('active');
+                document.getElementById('adminOverlay').classList.remove('active');
+            });
+            
+            document.getElementById('adminOverlay').addEventListener('click', function() {
+                document.getElementById('adminPanel').classList.remove('active');
+                this.classList.remove('active');
+            });
+            
+            // 密码验证相关事件
+            document.getElementById('submitPassword').addEventListener('click', verifyPassword);
+            
+            document.getElementById('cancelPassword').addEventListener('click', function() {
+                document.getElementById('passwordModal').classList.remove('active');
+                document.getElementById('adminPassword').value = '';
+                document.getElementById('passwordError').classList.remove('active');
+            });
+            
+            // 按Enter键提交密码
+            document.getElementById('adminPassword').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    verifyPassword();
+                }
+            });
+            
+            // 管理标签切换
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // 移除所有active类
+                    document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.admin-content').forEach(c => c.classList.remove('active'));
+                    
+                    // 添加active类到当前标签和内容
+                    this.classList.add('active');
+                    const tabId = this.getAttribute('data-tab') + 'Tab';
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // 添加成员按钮
+            document.getElementById('addMemberBtn').addEventListener('click', function() {
+                document.getElementById('editMemberRole').value = '部员';
+                document.getElementById('editMemberName').value = '';
+                document.getElementById('editMemberInfo').value = '';
+                document.getElementById('memberPhoto').value = '';
+                document.getElementById('memberPhotoPreview').style.display = 'none';
+                
+                document.getElementById('memberFormTitle').textContent = '添加新成员';
+                document.getElementById('memberForm').style.display = 'block';
+                
+                // 设置保存按钮的行为
+                const saveBtn = document.getElementById('saveMemberBtn');
+                saveBtn.onclick = function() {
+                    saveMemberChanges(-1);
+                };
+                
+                // 滚动到表单
+                document.getElementById('memberForm').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // 取消成员编辑
+            document.getElementById('cancelMemberBtn').addEventListener('click', function() {
+                document.getElementById('memberForm').style.display = 'none';
+            });
+            
+            // 成员照片预览
+            document.getElementById('memberPhoto').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const preview = document.getElementById('memberPhotoPreview');
+                        preview.src = e.target.result;
+                        preview.style.display = 'block';
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            // 微信推文复选框切换
+            document.getElementById('editIsWechatArticle').addEventListener('change', function() {
+                const wechatLinkGroup = document.getElementById('editWechatLinkGroup');
+                if (this.checked) {
+                    wechatLinkGroup.style.display = 'block';
+                } else {
+                    wechatLinkGroup.style.display = 'none';
+                }
+            });
+            
+            // 添加文章按钮
+            document.getElementById('addArticleBtn').addEventListener('click', function() {
+                document.getElementById('editArticleTitle').value = '';
+                document.getElementById('editArticleContent').value = '';
+                document.getElementById('editIsWechatArticle').checked = false;
+                document.getElementById('editWechatLink').value = '';
+                document.getElementById('editWechatLinkGroup').style.display = 'none';
+                document.getElementById('editArticleImage').value = '';
+                document.getElementById('editArticleImagePreview').style.display = 'none';
+                
+                document.getElementById('articleFormTitle').textContent = '添加工作动态';
+                document.getElementById('articleForm').style.display = 'block';
+                
+                // 设置保存按钮的行为
+                const saveBtn = document.getElementById('saveArticleBtn');
+                saveBtn.onclick = function() {
+                    saveArticleChanges(-1);
+                };
+                
+                // 滚动到表单
+                document.getElementById('articleForm').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // 取消文章编辑
+            document.getElementById('cancelArticleBtn').addEventListener('click', function() {
+                document.getElementById('articleForm').style.display = 'none';
+            });
+            
+            // 文章图片预览
+            document.getElementById('editArticleImage').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const preview = document.getElementById('editArticleImagePreview');
+                        preview.src = e.target.result;
+                        preview.style.display = 'block';
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            // 添加资源按钮
+            document.getElementById('addResourceBtn').addEventListener('click', function() {
+                document.getElementById('editResourceTitle').value = '';
+                document.getElementById('editResourceContent').value = '';
+                document.getElementById('editResourceImage').value = '';
+                document.getElementById('editResourceImagePreview').style.display = 'none';
+                
+                document.getElementById('resourceFormTitle').textContent = '添加心理资源';
+                document.getElementById('resourceForm').style.display = 'block';
+                
+                
+                // 设置保存按钮的行为
+                const saveBtn = document.getElementById('saveResourceBtn');
+                saveBtn.onclick = function() {
+                    saveResourceChanges(-1);
+                };
+                
+                // 滚动到表单
+                document.getElementById('resourceForm').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // 取消资源编辑
+            document.getElementById('cancelResourceBtn').addEventListener('click', function() {
+                document.getElementById('resourceForm').style.display = 'none';
+            });
+            
+            // 资源图片预览
+            document.getElementById('editResourceImage').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const preview = document.getElementById('editResourceImagePreview');
+                        preview.src = e.target.result;
+                        preview.style.display = 'block';
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            // 保存内容更改
+            document.getElementById('saveContentBtn').addEventListener('click', function() {
+                const title = document.getElementById('editHeroTitle').value;
+                const description = document.getElementById('editHeroDescription').value;
+                
+                if (!title || !description) {
+                    alert('请填写首页标题和描述');
+                    return;
+                }
+                
+                websiteData.hero.title = title;
+                websiteData.hero.description = description;
+                
+                saveData();
+                renderHero();
+                
+                alert('首页内容已更新！');
+            });
+            
+            // 标签切换功能
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // 移除所有active类
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    // 添加active类到当前按钮和对应内容
+                    btn.classList.add('active');
+                    const tabId = btn.getAttribute('data-tab') + '-tab';
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // 导航菜单激活状态
+            const navLinks = document.querySelectorAll('nav a');
+            const sections = document.querySelectorAll('section');
+            
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if(pageYOffset >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if(link.getAttribute('href').substring(1) === current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            // 移动端菜单切换
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const nav = document.querySelector('nav');
+            
+            mobileMenuBtn.addEventListener('click', () => {
+                nav.classList.toggle('active');
+            });
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeData();
+            initializeEventListeners();
+            
+            // 在管理面板中设置当前内容
+            document.getElementById('editHeroTitle').value = websiteData.hero.title;
+            document.getElementById('editHeroDescription').value = websiteData.hero.description;
+        });
+    </script>
+</body>
+</html>
+```
+
